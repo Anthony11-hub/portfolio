@@ -64,8 +64,8 @@ export default function ProjectDetail({ project }: { project: Project }) {
         {/* Header */}
         <div className="p-4 sm:p-6 md:p-12 border-b-2 border-black dark:border-accent space-y-6">
           {/*first container*/}
-          <div className="w-full flex items-end flex-col md:flex-row justify-between gap-4">
-            <div className="flex flex-col justify-between">
+          <div className="w-full flex flex-col items-start md:flex-row md:items-end justify-between gap-4">
+            <div className="flex w-full flex-col justify-between md:w-auto">
               <Link
                 href={"/"}
                 className="h-12 w-12 flex items-center justify-center bg-yellow-400 border-2 border-black dark:border-accent rounded-full"
@@ -107,7 +107,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
               )}
             </div>
             {/*second container*/}
-            <div className="flex items-end justify-end flex-col">
+            <div className="flex w-full flex-col items-start justify-end md:w-auto md:items-end">
               <div className="flex items-center gap-4 pb-4">
                 <p
                   className={`${patrickHand.className} font-bold italic text-2xl`}
