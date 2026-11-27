@@ -14,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Anthony Mwaura",
-  description: "Sofware Developer",
+  title: "Anthony Mwaura | Full-Stack Software Engineer",
+  description:
+    "Full-stack engineer building payment systems, POS and AI platforms with Next.js, Node.js and PostgreSQL. Open to full-time and remote roles.",
 };
 
 export default function RootLayout({

@@ -1,271 +1,361 @@
-import {
-  LucideIcon,
-  Code2,
-  Database,
-  Cloud,
-  Zap,
-  GitBranch,
-  Server,
-  Search,
-  FlaskConical,
-  Logs,
-  Webhook,
-} from "lucide-react";
-
-export interface TechStack {
-  name: string;
-  icon: LucideIcon;
-}
-
 export interface Feature {
   title: string;
   description: string;
 }
 
-export interface Impact {
-  title: string;
-  description: string;
-  highlights: string[];
+export interface Experience {
+  role: string;
+  company: string;
+  period: string;
+  summary: string;
+  highlights: Feature[];
+}
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
+}
+
+export interface Education {
+  degree: string;
+  institution: string;
+  period: string;
 }
 
 export interface Project {
   title: string;
-  summary: string;
-  slug: string;
   description: string;
-  link: string;
-  url: string;
-  image: string[];
+  slug: string;
   tags: string[];
   year: string;
-  duration: string;
-  techStack: {
-    frontend: TechStack[];
-    backend: TechStack[];
-    mobile?: TechStack[];
-    errorLogs?: TechStack[];
-    tools: TechStack[];
-  };
+  stack?: string[];
+  status?: string;
+  imageUrl?: string;
+  gallery?: string[];
+  videoUrl?: string;
+  repoUrl?: string;
+  liveUrl?: string;
 }
 
 export const projects: Project[] = [
   {
-    title: "Easyconnect Hotspot Billing System",
-    summary:
-      "Automated hotspot billing with seamless Wi-Fi and M-PESA management.",
-    slug: "easyconnect",
-    url: "https://app.easyconnect.online",
+    title: "ZenPOS",
     description:
-      "A complete Wi-Fi management and billing system featuring automated MikroTik user control, subscription packages, real-time monitoring, and seamless M-PESA payment tracking for hotspot businesses.",
-    link: "/projects/easyconnect",
-    image: ["/shots/easyconnect-shot-1.png", "/shots/easyconnect-shot-2.png"],
-    tags: ["SAAS", "FullStack", "Networking"],
-    year: "2025",
-    duration: "3 months",
-    techStack: {
-      frontend: [
-        { name: "Next.js", icon: Code2 },
-        { name: "Shadcn", icon: Code2 },
-        { name: "TypeScript", icon: Code2 },
-        { name: "Tailwind CSS", icon: Code2 },
-      ],
-      backend: [
-        { name: "Node.js", icon: Server },
-        { name: "MySQL", icon: Database },
-        { name: "Redis", icon: Zap },
-        { name: "Microtik Router API", icon: Webhook },
-        { name: "Daraja API", icon: Webhook },
-      ],
-      tools: [
-        { name: "Cloudflare DNS", icon: Cloud },
-        { name: "AWS", icon: Cloud },
-        { name: "Git", icon: GitBranch },
-      ],
-    },
+      "Multi-branch POS with unified inventory across physical and online-store channels, offline-capable cashier terminals, purchases, returns, expenses, customer debts and reports.",
+    slug: "zenpos",
+    tags: ["SaaS", "FullStack", "Retail"],
+    year: "2026",
+    stack: ["Next.js", "TypeScript", "Prisma", "MySQL", "Dexie (IndexedDB)"],
+    status: "completed",
+    imageUrl: "/shots/zenpos.png",
+    videoUrl: "",
+    repoUrl: "",
+    liveUrl: "https://pos.antech.studio",
   },
   {
-    title: "Zenin POS",
-    summary: "Smart POS solution for retailers with real-time analytics.",
-    slug: "zeninpos",
+    title: "Zanipay",
     description:
-      "A modern POS and inventory management system offering multi-branch support, detailed sales reports, role management, and real-time analytics tailored for retail businesses.",
-    link: "/projects/zeninpos",
-    url: "https://www.zeninpos.store",
-    image: ["/shots/zenin-shot-1.png", "/shots/zenin-shot-2.png"],
-    tags: ["SAAS", "FullStack", "Retail"],
-    year: "2025",
-    duration: "4 months",
-    techStack: {
-      frontend: [
-        { name: "Next.js", icon: Code2 },
-        { name: "Shadcn", icon: Code2 },
-        { name: "TypeScript", icon: Code2 },
-        { name: "Tailwind CSS", icon: Code2 },
-      ],
-      backend: [
-        { name: "Node.js", icon: Server },
-        { name: "MySQL", icon: Database },
-        { name: "Prisma", icon: Database },
-        { name: "Redis", icon: Zap },
-        { name: "Daraja API", icon: Webhook },
-      ],
-      tools: [
-        { name: "Hostinger VPS", icon: Cloud },
-        { name: "Git", icon: GitBranch },
-        { name: "Cloudflare - DNS & R2", icon: Cloud },
-      ],
-    },
+      "Multi-paybill M-Pesa management: STK Push, B2C, B2B, Pochi, reversals and Daraja transaction reconciliation, with role-based access and audit logging.",
+    slug: "zanipay",
+    tags: ["Fintech", "FullStack"],
+    year: "2026",
+    stack: ["Next.js", "TypeScript", "Prisma", "MySQL", "Daraja API"],
+    status: "completed",
+    imageUrl: "/shots/zanipay.png",
+    videoUrl: "",
+    repoUrl: "",
+    liveUrl: "https://zanipay.antech.studio",
   },
   {
-    title: "Solecity E-Commerce Website",
-    summary:
-      "Fashion eCommerce platform with fast checkout and stock tracking.",
-    slug: "solecity-ecommerce-website",
+    title: "Hawkeye",
     description:
-      "A modern fashion eCommerce platform featuring real-time inventory tracking, M-PESA payments, advanced search, optimized product browsing, and a clean, mobile-friendly shopping experience.",
-    link: "/projects/solecity-ecommerce-website",
-    url: "https://www.solecityke.cloud",
-    image: [
-      "/shots/solecity-shot-2.png",
-      "/shots/solecity-shot.png",
-      "/shots/solecity-shot-5.png",
-      "/shots/solecity-shot-6.png",
-    ],
-    tags: ["Ecommerce", "FullStack", "Sales & Marketing"],
+      "Go CLI that tracks per-app CPU and RAM for pm2-managed Node apps on a Linux VPS.",
+    slug: "hawkeye",
+    tags: ["Open Source", "Go", "CLI"],
+    year: "2026",
+    stack: ["Go"],
+    status: "in-progress",
+    imageUrl: "/shots/hawkeye.png",
+    videoUrl: "",
+    repoUrl: "https://github.com/Anthony11-hub/hawkeye",
+    liveUrl: "",
+  },
+  {
+    title: "Flow Boards",
+    description:
+      "Job board with talent and recruiter dashboards. RabbitMQ pipelines handle AI resume screening and data normalization against custom criteria.",
+    slug: "flow-boards",
+    tags: ["AI", "FullStack", "Recruitment"],
+    year: "2026",
+    stack: ["Next.js", "Node.js", "PostgreSQL", "RabbitMQ", "LLM APIs"],
+    status: "completed",
+    imageUrl: "/shots/flow.png",
+    videoUrl: "",
+    repoUrl: "",
+    liveUrl: "https://hr.antech.studio",
+  },
+  {
+    title: "Collective Art",
+    description:
+      "Frontend website for an art-selling organization that also hosts events, with artwork collections, event listings and a responsive browsing experience.",
+    slug: "collective-art",
+    tags: ["Frontend", "Web App", "Art"],
     year: "2025",
-    duration: "2 months",
-    techStack: {
-      frontend: [
-        { name: "Next.js", icon: Code2 },
-        { name: "Shadcn", icon: Code2 },
-        { name: "TypeScript", icon: Code2 },
-        { name: "Tailwind CSS", icon: Code2 },
-      ],
-      backend: [
-        { name: "Node.js", icon: Server },
-        { name: "Express", icon: Server },
-        { name: "MySQL", icon: Database },
-        { name: "Redis", icon: Zap },
-        { name: "Prisma", icon: Database },
-        { name: "Daraja API", icon: Webhook },
-      ],
-      tools: [
-        { name: "Hostinger VPS", icon: Cloud },
-        { name: "Git", icon: GitBranch },
-        { name: "RabbitMQ", icon: Zap },
-        { name: "Typesense Search", icon: Search },
-        { name: "CloudFlare - DNS & R2", icon: Cloud },
-      ],
-      errorLogs: [
-        {
-          name: "Vitest",
-          icon: FlaskConical,
-        },
-        {
-          name: "Sentry",
-          icon: Logs,
-        },
-      ],
-    },
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    status: "completed",
+    imageUrl: "/shots/collective.png",
+    videoUrl: "",
+    repoUrl: "",
+    liveUrl: "https://www.thecollectiveartcommunity.com",
   },
   {
     title: "Stur Solutions",
-    summary:
-      "Construction and real-estate website offering modern property services.",
-    slug: "stur-solutions",
     description:
-      "A professional construction and real-estate platform showcasing architectural design, structural planning, cost analysis, and comprehensive land or property services for modern developments.",
-    link: "/projects/stur-solutions",
-    url: "https://stursolutions.com",
-    image: [
-      "/shots/stur-solutions-shot.png",
-      "/shots/stur-solutions-shot-2.png",
-    ],
+      "Construction company website showcasing architectural designs, structural planning and the company's building services.",
+    slug: "stur-solutions",
     tags: ["Web App", "Frontend", "Construction"],
     year: "2025",
-    duration: "2 weeks",
-    techStack: {
-      frontend: [
-        { name: "Next.js", icon: Code2 },
-        { name: "Shadcn", icon: Code2 },
-        { name: "TypeScript", icon: Code2 },
-        { name: "Tailwind CSS", icon: Code2 },
-      ],
-      backend: [
-        { name: "Node.js", icon: Server },
-        { name: "Express", icon: Server },
-        { name: "MySQL", icon: Database },
-        { name: "Prisma", icon: Database },
-        { name: "Redis", icon: Zap },
-        { name: "Daraja API", icon: Webhook },
-      ],
-      tools: [
-        { name: "Cloudflare DNS", icon: Cloud },
-        { name: "AWS", icon: Cloud },
-        { name: "Git", icon: GitBranch },
-      ],
-    },
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    imageUrl: "/shots/stur.png",
+    videoUrl: "",
+    repoUrl: "",
+    liveUrl: "https://stursolutions.com",
   },
   {
-    title: "Carefront Health",
-    summary:
-      "Healthcare platform for home visits, delivery, and patient management.",
-    slug: "carefront-health",
+    title: "Solecity",
     description:
-      "A digital healthcare platform providing doctor home visits, drug delivery, service bookings, and patient record management through a simplified and mobile-friendly interface.",
-    link: "/projects/carefront-health",
-    url: "https://carefront-livid.vercel.app",
-    image: ["/shots/carefront-shot.png", "/shots/carefront-shot-1.png"],
-    tags: ["Web App", "FullStack", "HealthCare"],
+      "E-commerce website for a shoe seller, with product browsing, inventory tracking, M-PESA payments and a mobile-friendly checkout.",
+    slug: "solecity",
+    tags: ["Ecommerce", "FullStack", "Retail"],
     year: "2025",
-    duration: "1 month",
-    techStack: {
-      frontend: [
-        { name: "Next.js", icon: Code2 },
-        { name: "Shadcn", icon: Code2 },
-        { name: "TypeScript", icon: Code2 },
-        { name: "Tailwind CSS", icon: Code2 },
-      ],
-      backend: [
-        { name: "Node.js", icon: Server },
-        { name: "Mongodb", icon: Database },
-        { name: "Prisma", icon: Database },
-      ],
-      tools: [
-        { name: "Vercel", icon: Cloud },
-        { name: "Git", icon: GitBranch },
-      ],
-    },
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "MySQL",
+      "Prisma",
+      "Redis",
+      "Typesense",
+      "RabbitMQ",
+      "Daraja API",
+    ],
+    imageUrl: "/shots/solecity.png",
+    videoUrl: "",
+    repoUrl: "",
+    liveUrl: "https://www.solecity.store",
   },
-  // {
-  //   title: "Job Board",
-  //   summary:
-  //     "Job listing platform with advanced filtering and application tracking.",
-  //   slug: "job-board",
-  //   description:
-  //     "A streamlined job listing platform enabling employers to post opportunities and applicants to search, filter, and track applications with a smooth and responsive interface.",
-  //   link: "/projects/job-board",
-  //   url: "https://carefront-livid.vercel.app/",
-  //   image: ["/shots/no-picture-available-icon.png"],
-  //   tags: ["SAAS", "FullStack", "Marketing"],
-  //   year: "2025",
-  //   techStack: {
-  //     frontend: [
-  //       { name: "Next.js", icon: Code2 },
-  //       { name: "Shadcn", icon: Code2 },
-  //       { name: "TypeScript", icon: Code2 },
-  //       { name: "Tailwind CSS", icon: Code2 },
-  //     ],
-  //     backend: [
-  //       { name: "Node.js", icon: Server },
-  //       { name: "MySQL", icon: Database },
-  //       { name: "Astra Db Vector Embeddings", icon: Database },
-  //     ],
-  //     tools: [
-  //       { name: "AWS", icon: Cloud },
-  //       { name: "Cloudflare DNS", icon: Cloud },
-  //       { name: "Git", icon: GitBranch },
-  //     ],
-  //   },
-  // },
+  {
+    title: "Easyconnect Billing System",
+    description:
+      "A complete Wi-Fi management and billing system featuring automated MikroTik user control, subscription packages, real-time monitoring, and seamless M-PESA payment tracking for hotspot businesses.",
+    slug: "easyconnect",
+    tags: ["SaaS", "FullStack", "Networking"],
+    year: "2025",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "MySQL",
+      "Redis",
+      "MikroTik Router API",
+      "Daraja API",
+    ],
+    imageUrl: "/shots/easyconnect.png",
+    videoUrl: "",
+    repoUrl: "",
+    liveUrl: "",
+  },
+  {
+    title: "Deriv Trading Site",
+    description:
+      "Deriv trading template extended with a copy-trading backend that mirrors leader trades to follower accounts, plus market analysis tools and a risk calculator.",
+    slug: "deriv-trading-site",
+    tags: ["Fintech", "FullStack", "Trading"],
+    year: "2026",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "WebSockets",
+      "Deriv API",
+    ],
+    status: "completed",
+    imageUrl: "/shots/deriv.png",
+    videoUrl: "",
+    repoUrl: "",
+    liveUrl: "https://www.fxtrack.site",
+  },
+  {
+    title: "Aether",
+    description:
+      "Real-time web dashboard for Hawkeye showing live per-app CPU and RAM metrics from a Linux VPS.",
+    slug: "aether",
+    tags: ["Open Source", "Dashboard"],
+    year: "2026",
+    stack: ["Next.js", "Bun"],
+    status: "not-started",
+    imageUrl: "",
+    videoUrl: "",
+    repoUrl: "",
+    liveUrl: "",
+  },
+  {
+    title: "Silo",
+    description:
+      "In-memory key-value store written in Go with a custom query language, focused on fast get/set caching.",
+    slug: "silo",
+    tags: ["Open Source", "Go", "Database"],
+    year: "2026",
+    stack: ["Go"],
+    status: "not-started",
+    imageUrl: "",
+    videoUrl: "",
+    repoUrl: "",
+    liveUrl: "",
+  },
+  {
+    title: "Vortex",
+    description:
+      "Database management GUI for PostgreSQL and MySQL. Connects to a VPS over SSH or to local Docker databases to browse, query and edit data.",
+    slug: "vortex",
+    tags: ["Open Source", "Database", "GUI"],
+    year: "2026",
+    stack: [],
+    status: "not-started",
+    imageUrl: "",
+    videoUrl: "",
+    repoUrl: "",
+    liveUrl: "",
+  },
+];
+
+// Projects that are not started yet must not appear anywhere on the site.
+export const visibleProjects = projects.filter(
+  (project) => project.status !== "not-started",
+);
+
+export function formatStatus(status: string) {
+  return status
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+export const experience: Experience[] = [
+  {
+    role: "Founder & Lead Full-Stack Engineer",
+    company: "Antech Studio",
+    period: "Jan 2026 – Present",
+    summary:
+      "Independent software studio building end-to-end web applications, payment systems and AI platforms.",
+    highlights: [
+      {
+        title: "AI-Powered HR & Job Board Platform",
+        description:
+          "Built an automated candidate screening platform using mammoth/pdf-parse to normalize unstructured resumes (PDF/Word/CSV) into a single database schema, integrated with an AI scoring engine for evaluating candidates against custom criteria.",
+      },
+      {
+        title: "Multi-Branch POS & Integrated Online Store",
+        description:
+          "Architected a SaaS POS with unified inventory across physical and e-commerce channels, featuring offline-capable cashier terminals, sales/purchase returns, expense logging and M-Pesa invoice reconciliation.",
+      },
+      {
+        title: "Multi-Paybill M-Pesa Management Dashboard",
+        description:
+          "Developed a multi-tenant payment platform handling STK Push, C2B, B2C and Pochi transactions with account-reference routing, RBAC and automated reconciliation.",
+      },
+      {
+        title: "Deriv Copy-Trading & Terminal",
+        description:
+          "Built a Node.js/PostgreSQL copy-trading backend replicating leader trades across follower accounts in real time, integrated with WebSocket APIs for order streaming and manual trading controls.",
+      },
+    ],
+  },
+  {
+    role: "Freelance Full-Stack Engineer",
+    company: "Confidential client projects (NDA)",
+    period: "Oct 2023 – Present",
+    summary:
+      "Delivered custom software systems, automated tools and business web applications directly for independent clients.",
+    highlights: [
+      {
+        title: "EasyConnect Wi-Fi Billing & Router Management",
+        description:
+          "Architected an ISP management system integrating MikroTik routers via WireGuard VPN, with captive-portal Hotspot/PPPoE provisioning via M-Pesa STK Push.",
+      },
+      {
+        title: "Scalable E-Commerce & Queue Architecture",
+        description:
+          "Built a full-stack store using Typesense search and RabbitMQ queue-based inventory locking to prevent race conditions on low-stock items.",
+      },
+      {
+        title: "AI Telegram Bot & Web Platforms",
+        description:
+          "Built a Telegram customer-service bot using telegraf and LLM APIs, plus custom web applications for local businesses.",
+      },
+    ],
+  },
+];
+
+export const skills: SkillGroup[] = [
+  {
+    category: "Languages",
+    items: ["TypeScript", "JavaScript", "Go", "Python", "SQL", "HTML5", "CSS3/SASS"],
+  },
+  {
+    category: "Frontend",
+    items: ["React", "Next.js", "Tailwind CSS", "Zustand", "shadcn/ui"],
+  },
+  {
+    category: "Backend & APIs",
+    items: [
+      "Node.js",
+      "Express",
+      "REST",
+      "WebSockets",
+      "GraphQL",
+      "RabbitMQ",
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "Typesense",
+    ],
+  },
+  {
+    category: "AI & Data",
+    items: [
+      "LLM APIs",
+      "Semantic Search/Embeddings",
+      "Document Parsing (mammoth, pdf-parse)",
+    ],
+  },
+  {
+    category: "DevOps & Networking",
+    items: [
+      "Docker",
+      "Podman",
+      "Git",
+      "Linux VPS",
+      "WireGuard VPN",
+      "MikroTik",
+      "Vercel",
+      "Cloudflare",
+    ],
+  },
+];
+
+export const education: Education[] = [
+  {
+    degree: "BSc Computer Science",
+    institution: "Chuka University",
+    period: "2019 – 2023",
+  },
+  {
+    degree: "Kenya Certificate of Secondary Education",
+    institution: "J.G Kierieni Secondary School",
+    period: "2015 – 2018",
+  },
 ];

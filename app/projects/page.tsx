@@ -1,7 +1,7 @@
 import Footer from "@/components/footer";
 import Header from "@/components/navbar";
 import Portfolio from "@/components/portfolio";
-import { projects } from "@/lib/projects";
+import { visibleProjects } from "@/lib/projects";
 import { MoveLeft } from "lucide-react";
 import Link from "next/link";
 
@@ -26,14 +26,14 @@ export default function page() {
               </h1>
               <p className="text-sm sm:text-base md:text-lg leading-6 sm:leading-7 md:leading-8 text-zinc-800 dark:text-zinc-200">
                 These are some of the interesting projects I’ve worked on in
-                2025. I regularly update this list as I learn new technologies
+                2026. I regularly update this list as I learn new technologies
                 and improve my craft.
               </p>
             </div>
           </div>
         </div>
       </div>
-      <Portfolio projects={projects} />
+      <Portfolio projects={visibleProjects} />
       <Footer />
     </div>
   );

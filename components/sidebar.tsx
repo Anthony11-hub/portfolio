@@ -52,31 +52,36 @@ export default function Sidebar({
               <div className="p-8">
                 <nav className="space-y-6">
                   <Link
+                    href="/#experience"
+                    className="block text-gray-400 hover:text-white text-2xl transition-colors"
+                  >
+                    Experience
+                  </Link>
+                  <Link
                     href="/projects"
                     className="block text-gray-400 hover:text-white text-2xl transition-colors"
                   >
-                    My Work
+                    Projects
                   </Link>
-                  <a
-                    href="/Anthony2025-Fullstack-RoleCV.pdf"
-                    target="_blank"
+                  <Link
+                    href="/#skills"
                     className="block text-gray-400 hover:text-white text-2xl transition-colors"
                   >
-                    Resume
-                  </a>
-                  <a
-                    href="https://github.com/Anthony11-hub"
-                    target="_blank"
-                    className="block text-gray-400 hover:text-white text-2xl transition-colors"
-                  >
-                    Github
-                  </a>
+                    Skills
+                  </Link>
                   <a
                     href="https://medium.com/@anthonykm"
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="block text-gray-400 hover:text-white text-2xl transition-colors"
                   >
                     Blog
+                  </a>
+                  <a
+                    href="mailto:tonycomputers6@gmail.com"
+                    className="block text-gray-400 hover:text-white text-2xl transition-colors"
+                  >
+                    Email Me
                   </a>
                 </nav>
               </div>

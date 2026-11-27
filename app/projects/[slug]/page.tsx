@@ -1,8 +1,7 @@
-import CTA from "@/components/cta";
 import Footer from "@/components/footer";
 import Header from "@/components/navbar";
 import ProjectDetail from "@/components/project-detail";
-import { projects } from "@/lib/projects";
+import { visibleProjects } from "@/lib/projects";
 import NotFound from "./not-found";
 
 type Params = Promise<{ slug: string }>;
@@ -10,7 +9,7 @@ type Params = Promise<{ slug: string }>;
 export default async function page({ params }: { params: Params }) {
   const { slug } = await params;
 
-  const project = projects.find((p) => p.slug === slug);
+  const project = visibleProjects.find((p) => p.slug === slug);
 
   if (!project) {
     return <NotFound />;

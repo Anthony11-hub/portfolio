@@ -1,5 +1,5 @@
 "use client";
-import { MoveDown, Sparkles } from "lucide-react";
+import { Download, Mail, MoveDown, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
 
 export default function Hero() {
@@ -19,6 +19,9 @@ export default function Hero() {
     show: { opacity: 1, y: 0 },
   };
 
+  const pillClass =
+    "inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-background border-2 border-black dark:border-accent rounded-full shadow-lg text-sm font-semibold text-black dark:text-zinc-100 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900";
+
   return (
     <div className="relative bg-purple-50 dark:bg-background w-full overflow-hidden border-b-2 border-black dark:border-accent">
       <motion.div
@@ -36,7 +39,7 @@ export default function Hero() {
           >
             <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span className="text-sm font-semibold text-black dark:text-emerald-100">
-              Available for hire
+              Open to full-time &amp; remote roles
             </span>
           </motion.div>
 
@@ -56,19 +59,57 @@ export default function Hero() {
             variants={item}
             className="text-xl sm:text-2xl md:text-3xl font-medium text-emerald-900 dark:text-emerald-100 mb-6 sm:mb-8"
           >
-            Software Developer & Digital Architect
+            Full-Stack Software Engineer
           </motion.p>
 
           {/* Description */}
           <motion.p
             variants={item}
-            className="text-base sm:text-lg md:text-xl max-w-3xl leading-relaxed text-zinc-700 dark:text-zinc-300 mb-10 sm:mb-12"
+            className="text-base sm:text-lg md:text-xl max-w-3xl leading-relaxed text-zinc-700 dark:text-zinc-300 mb-8 sm:mb-10"
           >
-            I build modern, high-performing digital solutions that help
-            businesses run smarter, sell faster, and connect better. From
-            complex backend systems to pixel-perfect interfaces — I turn ideas
-            into real, scalable products.
+            I build payment systems, POS platforms and AI-assisted workflows
+            used by real businesses in Kenya. 3+ years shipping production
+            software with Next.js, Node.js, TypeScript and PostgreSQL.
           </motion.p>
+
+          {/* CTAs */}
+          <motion.div
+            variants={item}
+            className="flex flex-wrap items-center justify-center gap-3 mb-10 sm:mb-12"
+          >
+            <a
+              href="/anthony-mwaura-cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-purple-500 border-2 border-black dark:border-accent rounded-full shadow-lg text-sm font-semibold text-white transition-colors hover:bg-purple-600"
+            >
+              <Download className="w-4 h-4" />
+              Download CV
+            </a>
+            <a
+              href="mailto:tonycomputers6@gmail.com"
+              className={pillClass}
+            >
+              <Mail className="w-4 h-4" />
+              Email
+            </a>
+            <a
+              href="https://github.com/Anthony11-hub"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={pillClass}
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/anthony-mwaura-b08b69218/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={pillClass}
+            >
+              LinkedIn
+            </a>
+          </motion.div>
 
           <div className="border-2 border-black dark:border-accent p-4 rounded-full bg-white dark:bg-background shadow">
             <MoveDown />

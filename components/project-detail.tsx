@@ -1,5 +1,5 @@
 import { MoveLeft, MoveRight } from "lucide-react";
-import { Project } from "@/lib/projects";
+import { formatStatus, type Project } from "@/lib/projects";
 import { Patrick_Hand } from "next/font/google";
 
 const patrickHand = Patrick_Hand({
@@ -9,6 +9,53 @@ const patrickHand = Patrick_Hand({
 import Link from "next/link";
 import { Badge } from "./ui/badge";
 import Gallery from "./gallery";
+
+function getEmbedUrl(url: string) {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, "");
+
+    if (host === "youtu.be") {
+      const id = parsed.pathname.split("/").filter(Boolean)[0];
+      return id ? `https://www.youtube-nocookie.com/embed/${id}` : url;
+    }
+
+    if (
+      host === "youtube.com" ||
+      host === "m.youtube.com" ||
+      host === "youtube-nocookie.com"
+    ) {
+      const id =
+        parsed.searchParams.get("v") ??
+        parsed.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1];
+      return id ? `https://www.youtube-nocookie.com/embed/${id}` : url;
+    }
+
+    if (host === "loom.com") {
+      const id = parsed.pathname.match(/\/(?:share|embed)\/([^/?]+)/)?.[1];
+      return id ? `https://www.loom.com/embed/${id}` : url;
+    }
+  } catch {
+    return url;
+  }
+
+  return url;
+}
+
+function VideoEmbed({ url }: { url: string }) {
+  return (
+    <div className="relative aspect-video w-full overflow-hidden rounded-xl border-2 border-black bg-black dark:border-accent">
+      <iframe
+        src={getEmbedUrl(url)}
+        title="Project demo video"
+        className="absolute inset-0 h-full w-full"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    </div>
+  );
+}
 
 export default function ProjectDetail({ project }: { project: Project }) {
   return (
@@ -26,17 +73,38 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 <MoveLeft className="text-black" />
               </Link>
               <h1 className="text-2xl md:text-3xl max-w-xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50 my-5">
-                {project.title}: {project.summary}
+                {project.title}
               </h1>
-              <a
-                href={project.url}
-                className="inline-flex w-42 items-center justify-center gap-2 px-4 py-2 bg-white dark:bg-emerald-950/80 backdrop-blur-sm border-2 border-black dark:border-emerald-600 rounded-full shadow-lg"
-              >
-                <span className="text-sm font-semibold text-black dark:text-emerald-100">
-                  View Live App
-                </span>
-                <MoveRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              </a>
+              {(project.liveUrl || project.repoUrl) && (
+                <div className="flex flex-wrap gap-3">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-white dark:bg-emerald-950/80 backdrop-blur-sm border-2 border-black dark:border-emerald-600 rounded-full shadow-lg"
+                    >
+                      <span className="text-sm font-semibold text-black dark:text-emerald-100">
+                        View Live App
+                      </span>
+                      <MoveRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-white dark:bg-emerald-950/80 backdrop-blur-sm border-2 border-black dark:border-emerald-600 rounded-full shadow-lg"
+                    >
+                      <span className="text-sm font-semibold text-black dark:text-emerald-100">
+                        View Source
+                      </span>
+                      <MoveRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
             {/*second container*/}
             <div className="flex items-end justify-end flex-col">
@@ -53,42 +121,51 @@ export default function ProjectDetail({ project }: { project: Project }) {
                   {project.year}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2 pb-2">
+              <div className="flex flex-wrap items-center gap-2 pb-2">
                 {project.tags.map((tag, index) => (
                   <p
-                    key={index}
+                    key={tag}
                     className={`text-sm uppercase ${patrickHand.className} ${index >= 2 ? "" : "border-r-2 pr-2"}`}
                   >
                     {tag}
                   </p>
                 ))}
+                {project.status && (
+                  <span className="rounded-full bg-yellow-400 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-black">
+                    {formatStatus(project.status)}
+                  </span>
+                )}
               </div>
             </div>
           </div>
           {/*gallery*/}
-          <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
-            {project.image.slice(0, 2).map((image, index) => (
-              <Gallery image={image} key={index} />
-            ))}
-          </div>
+          {project.gallery && project.gallery.length > 0 && (
+            <div
+              className={`w-full grid grid-cols-1 gap-4 ${
+                project.gallery.length > 1 ? "md:grid-cols-2" : ""
+              }`}
+            >
+              {project.gallery.slice(0, 2).map((image, index) => (
+                <Gallery image={image} key={index} />
+              ))}
+            </div>
+          )}
         </div>
 
         {/*project summary - project description & role*/}
         <div className="border-b-2 border-black dark:border-accent">
           <div className="w-full grid md:grid-cols-2 xl:grid-cols-3 gap-0">
-            {/*problem statement*/}
+            {/*description*/}
             <div className="xl:col-span-2 p-4 sm:p-6 md:p-12 flex flex-col border-b-2 sm:border-b-0 sm:border-r-2 border-black dark:border-accent space-y-4">
+              {project.videoUrl && <VideoEmbed url={project.videoUrl} />}
               <p className={`${patrickHand.className} text-sm uppercase`}>
                 Description
               </p>
-              <h1 className="text-2xl md:text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-                {project.summary}
-              </h1>
-              <p className="text-sm sm:text-base md:text-lg leading-6 sm:leading-7 md:leading-8 text-zinc-800 dark:text-zinc-400">
+              <p className="text-base sm:text-lg md:text-xl leading-7 md:leading-8 text-zinc-800 dark:text-zinc-400">
                 {project.description}
               </p>
             </div>
-            {/*solution*/}
+            {/*role*/}
             <div className="p-4 sm:p-6 md:p-12 flex flex-col justify-center space-y-2">
               <h1 className="text-xl md:text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
                 Role
@@ -96,133 +173,37 @@ export default function ProjectDetail({ project }: { project: Project }) {
               <p className="text-sm sm:text-base leading-6 sm:leading-7 md:leading-8 text-zinc-800 dark:text-zinc-400">
                 Full Stack Developer
               </p>
-              <h1 className="text-xl md:text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-                Tools
-              </h1>
-              <div className="flex flex-wrap gap-2">
-                {project.techStack.tools.map((tool, index) => (
-                  <p
-                    key={index}
-                    className="text-sm rounded-full border-2 border-black dark:border-accent px-2 sm:text-base leading-6 sm:leading-7 md:leading-8 text-zinc-800 dark:text-zinc-400"
-                  >
-                    {tool.name}
+              {project.status && (
+                <>
+                  <h1 className="text-xl md:text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+                    Status
+                  </h1>
+                  <p className="text-sm sm:text-base leading-6 sm:leading-7 md:leading-8 text-zinc-800 dark:text-zinc-400">
+                    {formatStatus(project.status)}
                   </p>
-                ))}
-              </div>
-              <h1 className="text-xl md:text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-                Project Duration
-              </h1>
-              <p className="text-sm sm:text-base leading-6 sm:leading-7 md:leading-8 text-zinc-800 dark:text-zinc-400">
-                {project.duration}
-              </p>
+                </>
+              )}
             </div>
           </div>
         </div>
         {/*Tech stack*/}
-        <div className="">
-          {/* Tech Stack */}
+        {project.stack && project.stack.length > 0 && (
           <div className="p-4 sm:p-6 md:p-12 border-b-2 border-black dark:border-accent space-y-4 sm:space-y-6">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold leading-tight sm:leading-10 tracking-tight text-black dark:text-zinc-50">
               Tech Stack
             </h1>
-
-            <div className="space-y-6 sm:space-y-8">
-              {/* Frontend */}
-              <div>
-                <h3 className="text-xs sm:text-sm font-semibold text-zinc-600 dark:text-zinc-400 mb-3 sm:mb-4 uppercase tracking-wide">
-                  Frontend
-                </h3>
-                <div className="flex flex-wrap gap-2 sm:gap-3">
-                  {project.techStack.frontend.map((tech, index) => (
-                    <Badge
-                      key={index}
-                      className="px-4 py-2 bg-background border-2 border-black dark:border-accent text-gray-900 dark:text-gray-300 shadow-xl dark:shadow"
-                    >
-                      <tech.icon />
-                      <span className="text-xs md:text-sm">{tech.name}</span>
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              {/* Backend */}
-              <div>
-                <h3 className="text-xs sm:text-sm font-semibold text-zinc-600 dark:text-zinc-400 mb-3 sm:mb-4 uppercase tracking-wide">
-                  Backend
-                </h3>
-                <div className="flex flex-wrap gap-2 sm:gap-3">
-                  {project.techStack.backend.map((tech, index) => (
-                    <Badge
-                      key={index}
-                      className="px-4 py-2 bg-background border-2 border-black dark:border-accent text-gray-900 dark:text-gray-300 shadow-xl dark:shadow"
-                    >
-                      <tech.icon className="" />
-                      <span className="text-xs md:text-sm">{tech.name}</span>
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              {/* Mobile */}
-              {project.techStack.mobile && (
-                <div>
-                  <h3 className="text-xs sm:text-sm font-semibold text-zinc-600 dark:text-zinc-400 mb-3 sm:mb-4 uppercase tracking-wide">
-                    Mobile
-                  </h3>
-                  <div className="flex flex-wrap gap-2 sm:gap-3">
-                    {project.techStack.mobile.map((tech, index) => (
-                      <Badge
-                        key={index}
-                        className="px-4 py-2 bg-background border-2 border-black dark:border-accent text-gray-900 dark:text-gray-300 shadow-xl dark:shadow"
-                      >
-                        <tech.icon className="" />
-                        <span className="text-xs md:text-sm">{tech.name}</span>
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Tools & Infrastructure */}
-              <div>
-                <h3 className="text-xs sm:text-sm font-semibold text-zinc-600 dark:text-zinc-400 mb-3 sm:mb-4 uppercase tracking-wide">
-                  Tools & Infrastructure
-                </h3>
-                <div className="flex flex-wrap gap-2 sm:gap-3">
-                  {project.techStack.tools.map((tech, index) => (
-                    <Badge
-                      key={index}
-                      className="px-4 py-2 bg-background border-2 border-black dark:border-accent text-gray-900 dark:text-gray-300 shadow-xl dark:shadow"
-                    >
-                      <tech.icon className="" />
-                      <span className="text-xs md:text-sm">{tech.name}</span>
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              {/* Error Reporting & Logs */}
-              {project.techStack.errorLogs && (
-                <div>
-                  <h3 className="text-xs sm:text-sm font-semibold text-zinc-600 dark:text-zinc-400 mb-3 sm:mb-4 uppercase tracking-wide">
-                    Error Reporting & Testing
-                  </h3>
-                  <div className="flex flex-wrap gap-2 sm:gap-3">
-                    {project.techStack.errorLogs.map((tech, index) => (
-                      <Badge
-                        key={index}
-                        className="px-4 py-2 bg-background border-2 border-black dark:border-accent text-gray-900 dark:text-gray-300 shadow-xl dark:shadow"
-                      >
-                        <tech.icon className="" />
-                        <span className="text-xs md:text-sm">{tech.name}</span>
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              )}
+            <div className="flex flex-wrap gap-2 sm:gap-3">
+              {project.stack.map((tech) => (
+                <Badge
+                  key={tech}
+                  className="px-4 py-2 bg-background border-2 border-black dark:border-accent text-gray-900 dark:text-gray-300 shadow-xl dark:shadow"
+                >
+                  <span className="text-xs md:text-sm">{tech}</span>
+                </Badge>
+              ))}
             </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
