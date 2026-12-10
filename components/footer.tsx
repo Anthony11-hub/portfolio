@@ -1,75 +1,100 @@
-import { Download, Mail } from "lucide-react";
-import { Button } from "./ui/button";
-import { Separator } from "./ui/separator";
+import { Download } from "lucide-react";
+import type { CSSProperties } from "react";
+
+const contactTheme = { "--ink": "#F4EFE4" } as CSSProperties;
 
 export default function Footer() {
   return (
-    <div className="w-full bg-primary dark:bg-background" id="contact">
-      <div className="max-w-6xl mx-auto flex flex-col md:items-center justify-between text-background dark:text-gray-200 sm:border-x-2 border-gray-300 dark:border-accent py-6">
-        <div className="w-full p-4 sm:p-6 md:p-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6">
-          {/* Header */}
-          <h1 className="text-lg sm:text-xl md:text-2xl font-normal leading-snug sm:leading-relaxed tracking-tight text-zinc-50 text-center">
-            Open to opportunities
-          </h1>
+    <footer
+      className="w-full scroll-mt-20 bg-[#111111] text-[#F4EFE4]"
+      id="contact"
+      style={contactTheme}
+    >
+      <div className="page-container w-full py-12 md:py-20">
+        <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_240px] md:gap-16">
+          <div>
+            <p className="font-mono text-xs font-bold tracking-widest text-green">
+              // open to opportunities
+            </p>
 
-          {/* Buttons */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+            <h2 className="mt-6 text-[clamp(56px,9vw,156px)] font-extrabold lowercase leading-[0.82] tracking-[-0.05em] text-[#F4EFE4]">
+              let&apos;s build something{" "}
+              <span className="text-yellow">real.</span>
+            </h2>
+
             <a
               href="mailto:tonycomputers6@gmail.com"
-              className="w-full sm:w-auto sm:shrink-0"
+              data-no-lift
+              className="mt-10 inline-block max-w-full break-all font-mono text-[clamp(20px,3.4vw,48px)] font-bold lowercase tracking-tight text-[#F4EFE4] underline decoration-[#F4EFE4] decoration-[6px] underline-offset-[12px] transition-colors hover:text-yellow hover:decoration-yellow"
             >
-              <Button className="w-full sm:w-auto whitespace-nowrap rounded-full bg-purple-500 hover:bg-purple-600 text-gray-100">
-                <Mail className="w-4 h-4 sm:w-5 sm:h-5 cursor-pointer" />
-                Email
-              </Button>
+              tonycomputers6@gmail.com
             </a>
-            <a
-              href="/anthony-mwaura-cv.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto sm:shrink-0"
-            >
-              <Button className="w-full sm:w-auto whitespace-nowrap rounded-full bg-purple-500 hover:bg-purple-600 text-gray-100">
-                <Download className="w-4 h-4 sm:w-5 sm:h-5 cursor-pointer" />
+
+            <div className="mt-10 flex flex-wrap gap-4">
+              <a
+                href="/anthony-mwaura-cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border-[3px] border-[#F4EFE4] bg-yellow px-5 py-3 font-mono text-xs font-bold tracking-wider text-[#111111]"
+              >
+                <Download className="size-4" strokeWidth={2.5} />
                 Download CV
-              </Button>
-            </a>
+              </a>
+              <a
+                href="https://github.com/Anthony11-hub"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border-[3px] border-[#F4EFE4] bg-[#111111] px-5 py-3 font-mono text-xs font-bold tracking-wider text-[#F4EFE4]"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/anthony-mwaura-b08b69218/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border-[3px] border-[#F4EFE4] bg-[#111111] px-5 py-3 font-mono text-xs font-bold tracking-wider text-[#F4EFE4]"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center md:justify-end">
+            <div className="relative size-[240px]">
+              <svg
+                aria-hidden
+                viewBox="0 0 240 240"
+                className="spin-slow h-full w-full"
+              >
+                <defs>
+                  <path
+                    id="contact-badge-path"
+                    d="M120,120 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"
+                    fill="none"
+                  />
+                </defs>
+                <circle cx="120" cy="120" r="116" fill="#3DDC97" />
+                <text className="fill-[#111111] font-mono text-[15px] font-bold uppercase tracking-[5px]">
+                  <textPath href="#contact-badge-path" startOffset="0">
+                    OPEN TO WORK ◆ FULL-TIME ◆ REMOTE ◆
+                  </textPath>
+                </text>
+                <path
+                  d="M120 78 L130 110 L162 120 L130 130 L120 162 L110 130 L78 120 L110 110 Z"
+                  fill="#111111"
+                />
+              </svg>
+            </div>
           </div>
         </div>
-        {/*socials*/}
-        <Separator />
-        <div className="py-4 px-4">
-          <h1 className="text-yellow-400 text-xl pb-4 text-center">
-            Connect on Socials
-          </h1>
-          <div className="flex items-center justify-center gap-4">
-            <a
-              href="mailto:tonycomputers6@gmail.com"
-              className="text-sm font-bold"
-            >
-              email
-            </a>
-            <a
-              href="https://www.linkedin.com/in/anthony-mwaura-b08b69218/"
-              className="text-sm font-bold"
-            >
-              linkedIn
-            </a>
-            <a
-              href="https://github.com/Anthony11-hub"
-              className="text-sm font-bold"
-            >
-              github
-            </a>
+
+        <div className="mt-14 border-t-[3px] border-[#F4EFE4] pt-5">
+          <div className="flex flex-col gap-2 font-mono text-[11px] font-bold tracking-wider text-[#F4EFE4] sm:flex-row sm:items-center sm:justify-between">
+            <p>&copy; 2026 Anthony Mwaura</p>
+            <p>Nairobi, Kenya · built by hand, no templates</p>
           </div>
         </div>
       </div>
-      <Separator />
-      <div className="max-w-6xl mx-auto flex items-center justify-center text-background dark:text-gray-200 sm:border-x-2 border-gray-300 dark:border-accent py-6 px-4">
-        <p className="text-sm font-bold">
-          &copy; {new Date().getFullYear()} Anthony Mwaura. All rights reserved.
-        </p>
-      </div>
-    </div>
+    </footer>
   );
 }

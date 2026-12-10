@@ -1,121 +1,138 @@
-"use client";
-import { Download, Mail, MoveDown, Sparkles } from "lucide-react";
-import { motion } from "motion/react";
+import { ArrowDown, Download, MoveUpRight } from "lucide-react";
+
+const STAR_POINTS = Array.from({ length: 28 }, (_, index) => {
+  const radius = index % 2 === 0 ? 48 : 34;
+  const angle = -Math.PI / 2 + (index * Math.PI) / 14;
+  return `${(50 + Math.cos(angle) * radius).toFixed(2)},${(
+    50 +
+    Math.sin(angle) * radius
+  ).toFixed(2)}`;
+}).join(" ");
+
+const statusRows = [
+  { label: "base", value: "Nairobi, Kenya (EAT)" },
+  { label: "shipping", value: "ZenPOS, Zanipay" },
+  { label: "building", value: "silo, vortex (Go)" },
+  { label: "open to", value: "full-time · remote" },
+];
 
 export default function Hero() {
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 },
-  };
-
-  const pillClass =
-    "inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-background border-2 border-black dark:border-accent rounded-full shadow-lg text-sm font-semibold text-black dark:text-zinc-100 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900";
-
   return (
-    <div className="relative bg-purple-50 dark:bg-background w-full overflow-hidden border-b-2 border-black dark:border-accent">
-      <motion.div
-        className="relative max-w-6xl mx-auto sm:border-x-2 border-black dark:border-accent"
-        initial="hidden"
-        animate="show"
-        variants={container}
-      >
-        <div className="px-6 sm:px-8 md:px-12 py-14 flex items-center flex-col justify-center w-full text-center">
-          {/* Badge */}
-          <motion.div
-            variants={item}
-            whileHover={{ scale: 1.05 }}
-            className="inline-flex items-center gap-2 px-4 py-2 mb-8 bg-white dark:bg-emerald-950/80 backdrop-blur-sm border-2 border-black dark:border-emerald-600 rounded-full shadow-lg"
-          >
-            <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span className="text-sm font-semibold text-black dark:text-emerald-100">
+    <section className="w-full bg-paper">
+      <div className="page-container pb-20 pt-[72px]">
+        <div className="flex flex-wrap items-end gap-12">
+          {/* left column */}
+          <div className="min-w-0 flex-[999_1_640px]">
+            <div className="-rotate-2 inline-flex w-fit items-center gap-2 border-[3px] border-ink bg-green px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-on-accent">
+              <span aria-hidden className="h-2 w-2 bg-ink" />
               Open to full-time &amp; remote roles
-            </span>
-          </motion.div>
+            </div>
 
-          {/* Main Heading */}
-          <motion.h1
-            variants={item}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight text-black dark:text-white mb-6 sm:mb-8"
-          >
-            Hi, I&apos;m{" "}
-            <span className="bg-linear-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 bg-clip-text text-transparent">
-              Anthony
-            </span>
-          </motion.h1>
+            <h1 className="mt-8 break-words text-[clamp(56px,8.4vw,136px)] font-extrabold lowercase leading-[0.9] tracking-[-0.045em] text-ink">
+              i build software
+              <br />
+              businesses
+              <br />
+              <span className="inline bg-hero px-2 py-1 text-on-accent [box-decoration-break:clone]">
+                actually run on.
+              </span>
+            </h1>
+          </div>
 
-          {/* Subtitle */}
-          <motion.p
-            variants={item}
-            className="text-xl sm:text-2xl md:text-3xl font-medium text-emerald-900 dark:text-emerald-100 mb-6 sm:mb-8"
-          >
-            Full-Stack Software Engineer
-          </motion.p>
+          {/* right column */}
+          <div className="flex w-full max-w-[380px] flex-[1_1_300px] flex-col items-center gap-5 max-md:mx-auto">
+            <div className="relative flex size-[200px] shrink-0 items-center justify-center">
+              <svg
+                aria-hidden
+                viewBox="0 0 100 100"
+                className="spin-slow absolute inset-0 h-full w-full"
+              >
+                <polygon
+                  points={STAR_POINTS}
+                  fill="#FFD23F"
+                  strokeWidth={3}
+                  strokeLinejoin="miter"
+                  vectorEffect="non-scaling-stroke"
+                  className="stroke-ink"
+                />
+              </svg>
+              <div className="relative text-center font-mono text-on-accent">
+                <span className="block text-2xl font-bold uppercase tracking-wider">
+                  3+ yrs
+                </span>
+                <span className="block text-[11px] font-bold uppercase tracking-widest">
+                  shipping
+                </span>
+              </div>
+            </div>
 
-          {/* Description */}
-          <motion.p
-            variants={item}
-            className="text-base sm:text-lg md:text-xl max-w-3xl leading-relaxed text-zinc-700 dark:text-zinc-300 mb-8 sm:mb-10"
-          >
-            I build payment systems, POS platforms and AI-assisted workflows
-            used by real businesses in Kenya. 3+ years shipping production
-            software with Next.js, Node.js, TypeScript and PostgreSQL.
-          </motion.p>
-
-          {/* CTAs */}
-          <motion.div
-            variants={item}
-            className="flex flex-wrap items-center justify-center gap-3 mb-10 sm:mb-12"
-          >
-            <a
-              href="/anthony-mwaura-cv.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-purple-500 border-2 border-black dark:border-accent rounded-full shadow-lg text-sm font-semibold text-white transition-colors hover:bg-purple-600"
-            >
-              <Download className="w-4 h-4" />
-              Download CV
-            </a>
-            <a
-              href="mailto:tonycomputers6@gmail.com"
-              className={pillClass}
-            >
-              <Mail className="w-4 h-4" />
-              Email
-            </a>
-            <a
-              href="https://github.com/Anthony11-hub"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={pillClass}
-            >
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/anthony-mwaura-b08b69218/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={pillClass}
-            >
-              LinkedIn
-            </a>
-          </motion.div>
-
-          <div className="border-2 border-black dark:border-accent p-4 rounded-full bg-white dark:bg-background shadow">
-            <MoveDown />
+            <div className="w-full border-[3px] border-ink bg-paper shadow-brutal">
+              <div className="border-b-[3px] border-ink bg-soft px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-ink">
+                status.log
+              </div>
+              <dl className="font-mono text-[11px] sm:text-xs">
+                {statusRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className="grid grid-cols-[88px_1fr] items-baseline gap-2 border-b-[3px] border-ink px-4 py-2.5 last:border-b-0"
+                  >
+                    <dt className="uppercase text-ink/55">
+                      {row.label}{" "}
+                      <span aria-hidden className="text-hero">
+                        →
+                      </span>
+                    </dt>
+                    <dd className="font-bold text-ink">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
-      </motion.div>
-    </div>
+
+        <p className="mt-10 max-w-2xl text-[22px] leading-[1.45] text-ink/80">
+          I build payment systems, POS platforms and AI-assisted workflows used
+          by businesses. 3+ years shipping production software
+          with Next.js, Node.js, TypeScript and PostgreSQL.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#work"
+            className="inline-flex items-center gap-2 border-[3px] border-ink bg-ink px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-paper"
+          >
+            See the work
+            <ArrowDown className="size-4" strokeWidth={2.5} />
+          </a>
+          <a
+            href="/anthony-mwaura-cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 border-[3px] border-ink bg-paper px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink"
+          >
+            <Download className="size-4" strokeWidth={2.5} />
+            Download CV
+          </a>
+          <a
+            href="https://github.com/Anthony11-hub"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 border-[3px] border-ink bg-paper px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink"
+          >
+            <MoveUpRight className="size-4" strokeWidth={2.5} />
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/anthony-mwaura-b08b69218/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 border-[3px] border-ink bg-paper px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink"
+          >
+            <MoveUpRight className="size-4" strokeWidth={2.5} />
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }

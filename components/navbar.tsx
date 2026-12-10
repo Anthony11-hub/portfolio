@@ -1,49 +1,67 @@
 "use client";
-import { Code, Menu, MoveUpRight } from "lucide-react";
+
+import { Menu, MoveUpRight } from "lucide-react";
 import Link from "next/link";
-import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { useState } from "react";
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import Sidebar from "./sidebar";
+
+const navLinks = [
+  { href: "/#work", label: "Work" },
+  { href: "/#about", label: "Experience" },
+  { href: "/#stack", label: "Stack" },
+];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
 
-  const handleOpen = () => {
-    setOpen((prev) => !prev);
-  };
-
   return (
-    <div className="w-full bg-purple-50 dark:bg-background border-b-2 border-black dark:border-accent top-0 z-50 sticky">
-      <div className="max-w-6xl mx-auto flex items-center gap-2 justify-between sm:border-x-2 border-black dark:border-accent">
-        {/*logo*/}
-        <Link href={"/"} className="flex items-center h-14">
-          <div className="h-full w-16 bg-purple-400 flex items-center justify-center border-r-2 border-black dark:border-accent">
-            <Code className="w-6 h-6 text-white" />
-          </div>
+    <header className="sticky top-0 z-50 w-full border-b-[3px] border-ink bg-paper">
+      <div className="page-container flex h-16 items-center justify-between gap-3">
+        {/* wordmark */}
+        <Link
+          href="/"
+          data-no-lift
+          className="flex items-baseline gap-1 text-2xl font-extrabold lowercase tracking-tight text-ink"
+        >
+          anthony<span className="text-hero">.</span>
         </Link>
-        {/*dark mode toggle*/}
-        <div className="absolute left-1/2 -translate-x-1/2">
-          <AnimatedThemeToggler />
-        </div>
-        {/*email & menu*/}
-        <div className="h-14 flex items-center border-l-2 border-black dark:border-accent">
-          <div className="hidden md:flex items-center border-r-2 border-black dark:border-accent px-4 py-1 space-x-2 bg-yellow-400 text-black h-full">
-            <a href="mailto:tonycomputers6@gmail.com" className="text-sm">
-              Email Me
-            </a>
-            <MoveUpRight />
-          </div>
-          <button
-            onClick={handleOpen}
-            className="capitalize w-16 md:w-auto flex items-center justify-center px-4 py-1 gap-2 bg-purple-500 text-gray-100 hover:text-white h-full"
+
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* section links */}
+          <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="border-[3px] border-ink bg-paper px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <a
+            href="mailto:tonycomputers6@gmail.com"
+            className="inline-flex items-center gap-1.5 border-[3px] border-ink bg-yellow px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-on-accent"
           >
-            <p className="hidden md:flex">menu</p>
-            <Menu />
+            Email me
+            <MoveUpRight className="size-3.5" strokeWidth={2.5} />
+          </a>
+
+          <AnimatedThemeToggler className="size-9" />
+
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            className="border-[3px] border-ink bg-soft p-2 text-ink md:hidden"
+          >
+            <Menu className="size-4" strokeWidth={2.5} />
           </button>
         </div>
       </div>
-      {/*sidebar*/}
       {open && <Sidebar isOpen={open} onClose={() => setOpen(false)} />}
-    </div>
+    </header>
   );
 }

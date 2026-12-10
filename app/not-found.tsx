@@ -5,14 +5,14 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center bg-zinc-100 font-sans dark:bg-black">
+    <div className="flex flex-col items-center justify-center bg-paper font-sans text-ink">
       <Header />
-      <div className="w-full bg-white dark:bg-black z-50">
-        <div className="max-w-6xl min-h-screen mx-auto flex flex-col items-center justify-center sm:border-x-2 border-black p-6 md:p-12">
-          <h1 className="text-6xl font-semibold text-black dark:text-zinc-50 mb-4">
+      <div className="z-50 w-full bg-soft">
+        <div className="mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center border-b-[3px] border-ink p-6 sm:border-x-[3px] md:p-12">
+          <h1 className="mb-4 text-6xl font-extrabold tracking-tight text-ink md:text-8xl">
             404
           </h1>
-          <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-8">
+          <p className="mb-8 border-[3px] border-ink bg-yellow px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-on-accent">
             Page not found
           </p>
           <Link href="/" className={buttonVariants({ variant: "default" })}>

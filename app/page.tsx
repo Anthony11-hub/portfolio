@@ -1,110 +1,167 @@
+import type { Metadata } from "next";
 import CustomMarquee from "@/components/custom-marquee";
 import ExperienceTimeline from "@/components/experience-timeline";
 import Footer from "@/components/footer";
 import Hero from "@/components/hero";
 import Header from "@/components/navbar";
 import Portfolio from "@/components/portfolio";
-import {
-  education,
-  experience,
-  skills,
-  visibleProjects,
-} from "@/lib/projects";
+import { education, experience, projects, skills } from "@/lib/projects";
+
+const stackAccents = [
+  "bg-yellow",
+  "bg-green",
+  "bg-lilac",
+  "bg-blue",
+  "bg-orange",
+  "bg-pink",
+];
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Anthony Mwaura",
+  jobTitle: "Full-Stack Software Engineer",
+  url: "https://anthony-mk.vercel.app",
+  image: "https://anthony-mk.vercel.app/android-chrome-512x512.png",
+  email: "mailto:tonycomputers6@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Nairobi",
+    addressCountry: "Kenya",
+  },
+  sameAs: [
+    "https://github.com/Anthony11-hub",
+    "https://www.linkedin.com/in/anthony-mwaura-b08b69218/",
+  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Chuka University",
+  },
+  knowsAbout: [
+    "Next.js",
+    "Node.js",
+    "TypeScript",
+    "Go",
+    "PostgreSQL",
+    "MySQL",
+    "RabbitMQ",
+    "M-Pesa Daraja API",
+  ],
+};
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const slug = typeof params.project === "string" ? params.project : undefined;
+  const project = projects.find((item) => item.slug === slug);
+
+  if (!project) return {};
+
+  const image = project.imageUrl ?? "/banner.jpeg";
+
+  return {
+    title: project.title,
+    description: project.description,
+    alternates: {
+      canonical: `/?project=${project.slug}`,
+    },
+    openGraph: {
+      type: "website",
+      url: `/?project=${project.slug}`,
+      siteName: "Anthony Mwaura",
+      locale: "en_KE",
+      title: project.title,
+      description: project.description,
+      images: [{ url: image, alt: `${project.title} product preview` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.description,
+      images: [image],
+    },
+  };
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center bg-zinc-100 font-sans dark:bg-black">
+    <div className="flex min-h-screen flex-col items-center bg-paper font-sans text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <Header />
-      <Hero />
-      <div
-        id="experience"
-        className="w-full bg-purple-50 dark:bg-background border-b-2 border-black dark:border-accent"
-      >
-        <div className="max-w-6xl mx-auto flex flex-col justify-center md:border-x-2 border-black dark:border-accent">
-          <div className="p-4 sm:p-6 md:p-12 border-b-2 border-black dark:border-accent">
-            <h1 className="text-xl md:text-2xl sm:text-3xl font-semibold leading-tight sm:leading-10 tracking-tight text-black dark:text-zinc-50">
-              Experience
-            </h1>
+      <main className="w-full">
+        <Hero />
+        <CustomMarquee />
+        <Portfolio projects={projects} />
+
+        <section
+          id="about"
+          className="w-full scroll-mt-20 border-t-[3px] border-ink bg-soft"
+        >
+          <div className="page-container py-12 md:py-16">
+            <h2 className="text-[clamp(40px,6vw,88px)] font-extrabold lowercase leading-[0.9] tracking-[-0.04em] text-ink">
+              where i&apos;ve been building
+            </h2>
+            <div className="mt-10">
+              <ExperienceTimeline
+                experience={experience}
+                education={education}
+              />
+            </div>
           </div>
-          <div className="p-4 sm:p-6 md:p-12">
-            <ExperienceTimeline experience={experience} />
-          </div>
-        </div>
-      </div>
-      <CustomMarquee />
-      <Portfolio projects={visibleProjects.slice(0, 4)} showViewAll />
-      <div
-        id="skills"
-        className="w-full bg-purple-50 dark:bg-background border-b-2 border-black dark:border-accent"
-      >
-        <div className="max-w-6xl mx-auto flex flex-col justify-center md:border-x-2 border-black dark:border-accent">
-          <div className="p-4 sm:p-6 md:p-12 border-b-2 border-black dark:border-accent">
-            <h1 className="text-xl md:text-2xl sm:text-3xl font-semibold leading-tight sm:leading-10 tracking-tight text-black dark:text-zinc-50">
-              Skills
-            </h1>
-          </div>
-          <div className="p-4 sm:p-6 md:p-12 flex flex-col gap-6">
-            {skills.map((group) => (
+        </section>
+
+        <section
+          id="stack"
+          className="w-full scroll-mt-20 border-t-[3px] border-ink bg-paper"
+        >
+          <div className="page-container py-12 md:py-16">
+            <h2 className="text-[clamp(40px,6vw,88px)] font-extrabold lowercase leading-[0.9] tracking-[-0.04em] text-ink">
+              the toolbox
+            </h2>
+            <div className="mt-10">
               <div
-                key={group.category}
-                className="flex flex-col gap-3 sm:flex-row sm:gap-6"
+                className="grid grid-cols-1 border-l-[3px] border-t-[3px] border-ink sm:grid-cols-2 lg:grid-cols-3"
               >
-                <h2 className="shrink-0 pt-1 text-sm font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-400 sm:w-52">
-                  {group.category}
-                </h2>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border-2 border-black bg-white px-3 py-1 text-sm font-medium text-black shadow-sm dark:border-accent dark:bg-zinc-900 dark:text-zinc-100"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div
-        id="education"
-        className="w-full bg-purple-50 dark:bg-background border-b-2 border-black dark:border-accent"
-      >
-        <div className="max-w-6xl mx-auto flex flex-col justify-center md:border-x-2 border-black dark:border-accent">
-          <div className="p-4 sm:p-6 md:p-12 border-b-2 border-black dark:border-accent">
-            <h1 className="text-xl md:text-2xl sm:text-3xl font-semibold leading-tight sm:leading-10 tracking-tight text-black dark:text-zinc-50">
-              Education
-            </h1>
-          </div>
-          <div className="p-4 sm:p-6 md:p-12">
-            <ul className="flex flex-col">
-              {education.map((entry, index) => (
-                <li
-                  key={entry.degree}
-                  className={`flex flex-col gap-1 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 ${
-                    index < education.length - 1
-                      ? "border-b-2 border-black dark:border-accent"
-                      : ""
-                  }`}
-                >
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-black dark:text-zinc-100">
-                      {entry.degree}
-                    </h3>
-                    <p className="text-sm sm:text-base font-medium text-emerald-700 dark:text-emerald-400">
-                      {entry.institution}
-                    </p>
+                {skills.map((group, index) => (
+                  <div
+                    key={group.category}
+                    className="border-b-[3px] border-r-[3px] border-ink bg-paper p-6 sm:p-8"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        aria-hidden
+                        className={`h-4 w-4 shrink-0 ${
+                          stackAccents[index % stackAccents.length]
+                        }`}
+                      />
+                      <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
+                        {group.category}
+                      </h3>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {group.items.map((skill) => (
+                        <span
+                          key={skill}
+                          className="border-[3px] border-ink bg-soft px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-ink"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <p className="shrink-0 text-sm font-semibold text-zinc-600 dark:text-zinc-400">
-                    {entry.period}
-                  </p>
-                </li>
-              ))}
-            </ul>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        </section>
+      </main>
       <Footer />
     </div>
   );

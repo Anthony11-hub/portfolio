@@ -2,6 +2,15 @@ import { MoveUpRight, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+const navLinks = [
+  { href: "/#work", label: "Work" },
+  { href: "/#about", label: "Experience" },
+  { href: "/#stack", label: "Stack" },
+  { href: "/#contact", label: "Contact" },
+  { href: "https://medium.com/@anthonykm", label: "Blog", external: true },
+  { href: "mailto:tonycomputers6@gmail.com", label: "Email Me", external: true },
+];
+
 export default function Sidebar({
   isOpen,
   onClose,
@@ -13,100 +22,99 @@ export default function Sidebar({
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm bg-opacity-50 z-40 transition-opacity"
+          className="fixed inset-0 z-40 bg-black/60 transition-opacity"
           onClick={onClose}
         />
       )}
       <div
-        className={`fixed top-0 right-0 h-full w-full bg-white z-50 shadow-2xl transform transition-transform duration-300 ease-in-out ${isOpen ? "translate-x-0" : "translate-x-full"}`}
+        className={`fixed right-0 top-0 z-50 h-full w-full transform border-l-[3px] border-ink bg-paper shadow-brutal-lg transition-transform duration-300 ease-in-out ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
       >
-        <div className="w-full grid grid-cols-1 md:grid-cols-2">
-          <div className="hidden md:block relative overflow-hidden h-full w-full">
+        <div className="grid h-full w-full grid-cols-1 md:grid-cols-2">
+          <div className="relative hidden h-full w-full overflow-hidden border-r-[3px] border-ink md:block">
             <Image
               src={"/male-programmer-working-developing-new-html-script.jpg"}
               alt=""
               width={500}
               height={100}
-              className="object-cover w-full h-full"
+              className="h-full w-full object-cover"
             />
           </div>
-          <div className="">
+          <div className="flex h-full flex-col">
             {/* Header */}
-            <div className="flex items-center justify-end gap-4 p-6 bg-black">
-              <div className="hidden md:flex items-center border-r-2 border-black dark:border-accent rounded-full px-4 py-2 space-x-2 bg-yellow-400 text-black h-full">
-                <a href="mailto:tonycomputers6@gmail.com" className="text-sm">
-                  Email Me
-                </a>
-                <MoveUpRight />
+            <div className="flex items-center justify-end gap-4 border-b-[3px] border-ink bg-soft p-4">
+              <div className="hidden h-full items-center gap-2 border-[3px] border-ink bg-yellow px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-on-accent md:flex">
+                <a href="mailto:tonycomputers6@gmail.com">Email Me</a>
+                <MoveUpRight className="size-4" strokeWidth={2.5} />
               </div>
               <button
+                type="button"
                 onClick={onClose}
-                className="p-2 hover:bg-gray-800 rounded-full border-2 border-yellow-400 transition-colors text-yellow-400"
+                aria-label="Close menu"
+                className="border-[3px] border-ink bg-paper p-2 text-ink hover:bg-hero hover:text-on-accent"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" strokeWidth={2.5} />
               </button>
             </div>
 
             {/* Navigation */}
-            <div className="bg-black text-white h-[calc(100vh-88px)] flex flex-col">
-              <div className="p-8">
-                <nav className="space-y-6">
-                  <Link
-                    href="/#experience"
-                    className="block text-gray-400 hover:text-white text-2xl transition-colors"
-                  >
-                    Experience
-                  </Link>
-                  <Link
-                    href="/projects"
-                    className="block text-gray-400 hover:text-white text-2xl transition-colors"
-                  >
-                    Projects
-                  </Link>
-                  <Link
-                    href="/#skills"
-                    className="block text-gray-400 hover:text-white text-2xl transition-colors"
-                  >
-                    Skills
-                  </Link>
-                  <a
-                    href="https://medium.com/@anthonykm"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gray-400 hover:text-white text-2xl transition-colors"
-                  >
-                    Blog
-                  </a>
-                  <a
-                    href="mailto:tonycomputers6@gmail.com"
-                    className="block text-gray-400 hover:text-white text-2xl transition-colors"
-                  >
-                    Email Me
-                  </a>
+            <div className="flex flex-1 flex-col overflow-y-auto bg-paper">
+              <div className="p-6">
+                <nav className="flex flex-col gap-2">
+                  {navLinks.map((link) =>
+                    link.external ? (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={onClose}
+                        target={
+                          link.href.startsWith("http") ? "_blank" : undefined
+                        }
+                        rel={
+                          link.href.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                        className="block px-3 py-2 font-mono text-xl font-bold uppercase tracking-wide text-ink hover:bg-yellow hover:text-on-accent"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={onClose}
+                        className="block px-3 py-2 font-mono text-xl font-bold uppercase tracking-wide text-ink hover:bg-yellow hover:text-on-accent"
+                      >
+                        {link.label}
+                      </Link>
+                    )
+                  )}
                 </nav>
               </div>
-              <div className="mt-auto p-8">
-                <h3 className="text-yellow-400 text-xl font-semibold mb-4">
-                  Connect on Socials
+              <div className="mt-auto border-t-[3px] border-ink bg-soft p-6">
+                <h3 className="mb-4">
+                  <span className="inline-block border-[3px] border-ink bg-hero px-2 py-1 font-mono text-xs font-bold uppercase tracking-widest text-on-accent">
+                    Connect on Socials
+                  </span>
                 </h3>
-                <div className="flex gap-4 text-sm">
+                <div className="flex flex-wrap gap-4 font-mono text-xs font-bold uppercase tracking-wider">
                   <a
                     href="mailto:tonycomputers6@gmail.com"
-                    className="text-white hover:text-yellow-400 transition-colors"
+                    className="text-ink underline decoration-hero decoration-[3px] underline-offset-4"
                   >
                     email
                   </a>
-                  <span className="text-yellow-400">|</span>
                   <a
                     href="https://www.linkedin.com/in/anthony-mwaura-b08b69218/"
-                    className="text-white hover:text-yellow-400 transition-colors"
+                    className="text-ink underline decoration-hero decoration-[3px] underline-offset-4"
                   >
                     linkedin
                   </a>
-                  <span className="text-yellow-400">|</span>
                   <a
                     href="https://github.com/Anthony11-hub"
-                    className="text-white hover:text-yellow-400 transition-colors"
+                    className="text-ink underline decoration-hero decoration-[3px] underline-offset-4"
                   >
                     github
                   </a>

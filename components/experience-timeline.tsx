@@ -1,72 +1,80 @@
-import type { Experience } from "@/lib/projects";
+import type { Education, Experience } from "@/lib/projects";
+
+const jobAccents = ["bg-yellow", "bg-lilac"];
 
 export default function ExperienceTimeline({
   experience,
+  education,
 }: {
   experience: Experience[];
+  education: Education[];
 }) {
   return (
-    <div className="relative">
-      {/* Vertical timeline rail */}
-      <div
-        aria-hidden
-        className="absolute left-[7px] top-2 bottom-2 w-0.5 bg-black dark:bg-accent"
-      />
+    <div className="flex flex-col gap-8">
+      {experience.map((item, index) => {
+        const accent = jobAccents[index % jobAccents.length];
 
-      <ol className="flex flex-col">
-        {experience.map((item, index) => (
-          <li
+        return (
+          <article
             key={`${item.company}-${item.role}`}
-            className={`relative pl-8 sm:pl-12 ${
-              index < experience.length - 1 ? "pb-10 sm:pb-14" : ""
-            }`}
+            className="grid grid-cols-1 overflow-hidden border-[3px] border-ink bg-paper shadow-[8px_8px_0_var(--ink)] md:grid-cols-[minmax(0,320px)_1fr]"
           >
-            {/* Timeline marker */}
-            <span
-              aria-hidden
-              className="absolute left-[7px] top-2 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-black bg-yellow-400 dark:border-accent"
-            />
-
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-              <div>
-                <h3 className="text-lg sm:text-xl font-bold text-black dark:text-zinc-100">
-                  {item.role}
-                </h3>
-                <p className="text-sm sm:text-base font-medium text-emerald-700 dark:text-emerald-400">
-                  {item.company}
-                </p>
-              </div>
-              <p className="shrink-0 text-sm font-semibold text-zinc-600 dark:text-zinc-400">
+            <div
+              className={`${accent} border-b-[3px] border-ink p-6 sm:p-8 md:border-b-0 md:border-r-[3px]`}
+            >
+              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-on-accent/70">
                 {item.period}
+              </p>
+              <h3 className="mt-6 text-[34px] font-extrabold leading-[0.95] tracking-tight text-on-accent">
+                {item.role}
+              </h3>
+              <p className="mt-4 font-mono text-xs font-bold uppercase tracking-wider text-on-accent/75">
+                {item.company}
               </p>
             </div>
 
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
-              {item.summary}
-            </p>
+            <div className="p-6 sm:p-8 md:p-10">
+              <p className="text-[19px] leading-relaxed text-ink">
+                {item.summary}
+              </p>
 
-            <ul className="mt-4 space-y-3">
-              {item.highlights.map((highlight) => (
-                <li
-                  key={highlight.title}
-                  className="flex gap-3 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300"
-                >
-                  <span
-                    aria-hidden
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-black dark:bg-accent"
-                  />
-                  <span>
-                    <span className="font-semibold text-black dark:text-zinc-100">
-                      {highlight.title}:
-                    </span>{" "}
-                    {highlight.description}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ol>
+              <ul className="mt-6 space-y-4">
+                {item.highlights.map((highlight) => (
+                  <li
+                    key={highlight.title}
+                    className="flex gap-3 text-base leading-relaxed text-ink/75"
+                  >
+                    <span aria-hidden className="shrink-0 font-bold text-ink">
+                      ◆
+                    </span>
+                    <p>
+                      <span className="font-bold text-ink">
+                        {highlight.title}
+                      </span>{" "}
+                      — {highlight.description}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        );
+      })}
+
+      {education.length > 0 && (
+        <div className="flex flex-col gap-3 border-[3px] border-ink bg-paper px-5 py-4 font-mono text-[11px] font-bold tracking-wider text-ink sm:flex-row sm:items-center sm:px-6">
+          <span className="w-fit border-[3px] border-ink bg-yellow px-2 py-0.5 text-on-accent">
+            Education
+          </span>
+          <p>
+            <span aria-hidden className="mr-1 text-ink/50">
+              ·
+            </span>
+            {education[0].degree} — {education[0].institution} ·{" "}
+            {education[0].period}
+          </p>
+        </div>
+      )}
     </div>
   );
 }
